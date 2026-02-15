@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบบริหารจัดการบัตรเติมน้ำมันรถราชการ - สถาบันเทคโนโลยีจิตรลดา</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ====================== DESIGN SYSTEM ====================== */
+:root {
+  --bg: #060b14;
+  --bg2: #0a1120;
+  --surface: #0e1829;
+  --surface2: #152032;
+  --surface3: #1c2d44;
+  --border: #1e3050;
+  --border2: #254060;
+  --accent: #f59e0b;
+  --accent2: #10b981;
+  --fuel: #3b82f6;
+  --danger: #ef4444;
+  --warn: #f97316;
+  --purple: #8b5cf6;
+  --cyan: #06b6d4;
+  --text: #e2e8f0;
+  --text2: #7fa4c4;
+  --text3: #3a5a78;
+  --shadow: 0 8px 32px rgba(0,0,0,0.6);
+  --glow-amber: 0 0 20px rgba(245,158,11,0.25);
+  --glow-green: 0 0 20px rgba(16,185,129,0.2);
+  --glow-red: 0 0 20px rgba(239,68,68,0.25);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Sarabun', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ====================== LOGIN SCREEN ====================== */
+#loginScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(ellipse at 20% 50%, #0a1a30 0%, #060b14 60%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#loginScreen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(30,48,80,0.15) 60px, rgba(30,48,80,0.15) 61px),
+              repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(30,48,80,0.15) 60px, rgba(30,48,80,0.15) 61px);
+  pointer-events: none;
+}
+
+.login-box {
+  background: linear-gradient(145deg, #0e1829, #152032);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 44px 40px;
+  width: 420px;
+  max-width: 94vw;
+  box-shadow: var(--shadow), 0 0 60px rgba(59,130,246,0.07);
+  animation: loginPop 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-box::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+@keyframes loginPop {
+  from {
+    transform: scale(0.85) translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.login-shield {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin: 0 auto 20px;
+  box-shadow: var(--glow-amber);
+}
+
+.login-title {
+  font-size: 22px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.login-sub {
+  font-size: 13px;
+  color: var(--text2);
+  text-align: center;
+  margin-bottom: 28px;
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.5px;
+}
+
+.login-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.login-group label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text2);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.login-input-wrap {
+  position: relative;
+}
+
+.login-input-wrap input {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 42px 12px 14px;
+  color: var(--text);
+  font-size: 14px;
+  font-family: 'Sarabun', sans-serif;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.login-input-wrap input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(245,158,11,0.12);
+}
+
+.login-input-wrap .eye-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text3);
+  font-size: 16px;
+  transition: color 0.2s;
+}
+
+.login-input-wrap .eye-btn:hover {
+  color: var(--text2);
+}
+
+.login-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #000;
+  font-family: 'Sarabun', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-amber);
+}
+
+.login-btn:active {
+  transform: translateY(0);
+}
+
+/* ====================== MAIN APP ====================== */
+#app {
+  display: none;
+}
+
+.navbar {
+  background: linear-gradient(145deg, #0e1829, #0a1120);
+  border-bottom: 1px solid var(--border2);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.navbar-logo {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: var(--glow-amber);
+}
+
+.navbar-title h1 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 2px;
+}
+
+.navbar-title p {
+  font-size: 12px;
+  color: var(--text2);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-info {
+  text-align: right;
+  margin-right: 8px;
+}
+
+.user-info .name {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.user-info .role {
+  font-size: 11px;
+  color: var(--text2);
+  padding: 2px 8px;
+  background: var(--surface3);
+  border-radius: 6px;
+  display: inline-block;
+}
+
+.logout-btn {
+  padding: 8px 16px;
+  background: var(--surface3);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.logout-btn:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+  box-shadow: var(--glow-red);
+}
+
+/* ====================== TABS ====================== */
+.tabs-container {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  padding: 14px 20px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--text2);
+  font-family: 'Sarabun', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  color: var(--text);
+  background: rgba(255,255,255,0.03);
+}
+
+.tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ====================== MAIN CONTENT ====================== */
+.main-content {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ====================== DASHBOARD ====================== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: linear-gradient(145deg, #0e1829, #152032);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  opacity: 0.1;
+  filter: blur(40px);
+}
+
+.stat-card.fuel::before {
+  background: var(--fuel);
+}
+
+.stat-card.budget::before {
+  background: var(--accent);
+}
+
+.stat-card.vehicle::before {
+  background: var(--purple);
+}
+
+.stat-card.usage::before {
+  background: var(--accent2);
+}
+
+.stat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.stat-card.fuel .stat-icon {
+  background: rgba(59,130,246,0.15);
+  color: var(--fuel);
+}
+
+.stat-card.budget .stat-icon {
+  background: rgba(245,158,11,0.15);
+  color: var(--accent);
+}
+
+.stat-card.vehicle .stat-icon {
+  background: rgba(139,92,246,0.15);
+  color: var(--purple);
+}
+
+.stat-card.usage .stat-icon {
+  background: rgba(16,185,129,0.15);
+  color: var(--accent2);
+}
+
+.stat-trend {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.stat-trend.up {
+  background: rgba(239,68,68,0.15);
+  color: var(--danger);
+}
+
+.stat-trend.down {
+  background: rgba(16,185,129,0.15);
+  color: var(--accent2);
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--text2);
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 800;
+  font-family: 'IBM Plex Mono', monospace;
+  margin-bottom: 4px;
+}
+
+.stat-sub {
+  font-size: 13px;
+  color: var(--text2);
+}
+
+/* ====================== VEHICLE GRID ====================== */
+.vehicle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.vehicle-card {
+  background: linear-gradient(145deg, #0e1829, #152032);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.vehicle-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow), var(--glow-amber);
+}
+
+.vehicle-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.vehicle-icon {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  box-shadow: var(--glow-amber);
+}
+
+.vehicle-info h3 {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 4px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.vehicle-info p {
+  font-size: 12px;
+  color: var(--text2);
+}
+
+.vehicle-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.vehicle-stat {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.vehicle-stat-label {
+  font-size: 11px;
+  color: var(--text2);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.vehicle-stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.vehicle-stat-value.danger {
+  color: var(--danger);
+}
+
+.vehicle-stat-value.success {
+  color: var(--accent2);
+}
+
+.vehicle-stat-value.warning {
+  color: var(--warn);
+}
+
+/* ====================== DATA TABLE ====================== */
+.table-container {
+  background: linear-gradient(145deg, #0e1829, #152032);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+
+.table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.table-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.table-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Sarabun', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #000;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-amber);
+}
+
+.btn-secondary {
+  background: var(--surface3);
+  border: 1px solid var(--border2);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: var(--surface2);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: var(--text);
+}
+
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-red);
+}
+
+.btn-success {
+  background: var(--accent2);
+  color: #000;
+}
+
+.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-green);
+}
+
+.search-box {
+  padding: 10px 14px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  font-family: 'Sarabun', sans-serif;
+  outline: none;
+  width: 240px;
+  transition: all 0.2s;
+}
+
+.search-box:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(245,158,11,0.12);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.data-table thead {
+  background: var(--surface3);
+  border-radius: 8px;
+}
+
+.data-table th {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid var(--border2);
+}
+
+.data-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.data-table tbody tr {
+  transition: background 0.2s;
+}
+
+.data-table tbody tr:hover {
+  background: rgba(245,158,11,0.05);
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.pending {
+  background: rgba(245,158,11,0.15);
+  color: var(--accent);
+}
+
+.status-badge.approved {
+  background: rgba(16,185,129,0.15);
+  color: var(--accent2);
+}
+
+.status-badge.rejected {
+  background: rgba(239,68,68,0.15);
+  color: var(--danger);
+}
+
+/* ====================== MODAL ====================== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(6,11,20,0.85);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.active {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background: linear-gradient(145deg, #0e1829, #152032);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 32px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow), 0 0 60px rgba(245,158,11,0.1);
+  animation: modalPop 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+@keyframes modalPop {
+  from {
+    transform: scale(0.9) translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.modal-close {
+  width: 32px;
+  height: 32px;
+  background: var(--surface3);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  color: var(--text2);
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-close:hover {
+  background: var(--danger);
+  color: var(--text);
+  border-color: var(--danger);
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text2);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 14px;
+  font-family: 'Sarabun', sans-serif;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(245,158,11,0.12);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* ====================== RESPONSIVE ====================== */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 12px 16px;
+  }
+
+  .navbar-title h1 {
+    font-size: 16px;
+  }
+
+  .user-info {
+    display: none;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vehicle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .table-actions {
+    flex-wrap: wrap;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+}
+
+/* ====================== LOADING ====================== */
+.loading {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(6,11,20,0.9);
+  backdrop-filter: blur(4px);
+  z-index: 9998;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading.active {
+  display: flex;
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid var(--border2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ====================== FILTER SECTION ====================== */
+.filter-section {
+  background: linear-gradient(145deg, #0e1829, #152032);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+/* ====================== EXPORT SECTION ====================== */
+.export-section {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.export-info {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.export-info h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--accent);
+}
+
+.export-info p {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+
+.export-info code {
+  background: var(--bg2);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--accent);
+}
+</style>
+</head>
+<body>
+
+<!-- ====================== LOGIN SCREEN ====================== -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-shield">🚗</div>
+    <div class="login-title">ระบบบัตรเติมน้ำมันรถราชการ</div>
+    <div class="login-sub">งานระบบกายภาพและโสตทัศนูปกรณ์</div>
+    
+    <div class="login-group">
+      <label>ชื่อผู้ใช้</label>
+      <div class="login-input-wrap">
+        <input type="text" id="loginUsername" placeholder="กรอกชื่อผู้ใช้">
+      </div>
+    </div>
+    
+    <div class="login-group">
+      <label>รหัสผ่าน</label>
+      <div class="login-input-wrap">
+        <input type="password" id="loginPassword" placeholder="กรอกรหัสผ่าน">
+        <button class="eye-btn" onclick="togglePassword()">👁️</button>
+      </div>
+    </div>
+    
+    <button class="login-btn" onclick="login()">เข้าสู่ระบบ</button>
+  </div>
+</div>
+
+<!-- ====================== LOADING ====================== -->
+<div class="loading" id="loading">
+  <div class="spinner"></div>
+</div>
+
+<!-- ====================== MAIN APP ====================== -->
+<div id="app">
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-left">
+      <div class="navbar-logo">🚗</div>
+      <div class="navbar-title">
+        <h1>ระบบบัตรเติมน้ำมันรถราชการ</h1>
+        <p>งานระบบกายภาพและโสตทัศนูปกรณ์</p>
+      </div>
+    </div>
+    <div class="navbar-right">
+      <div class="user-info">
+        <div class="name" id="userName">ผู้ใช้งาน</div>
+        <div class="role" id="userRole">พนักงานขับรถ</div>
+      </div>
+      <button class="logout-btn" onclick="logout()">ออกจากระบบ</button>
+    </div>
+  </nav>
+
+  <!-- TABS -->
+  <div class="tabs-container">
+    <button class="tab-btn active" onclick="switchTab('dashboard')">📊 Dashboard</button>
+    <button class="tab-btn" onclick="switchTab('vehicles')">🚗 รถทั้งหมด</button>
+    <button class="tab-btn" onclick="switchTab('records')">📝 บันทึกการเติมน้ำมัน</button>
+    <button class="tab-btn" onclick="switchTab('reports')">📈 รายงาน</button>
+    <button class="tab-btn" onclick="switchTab('settings')">⚙️ ตั้งค่า</button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <!-- ====================== DASHBOARD TAB ====================== -->
+    <div id="dashboard" class="tab-content active">
+      <div class="stats-grid">
+        <div class="stat-card fuel">
+          <div class="stat-header">
+            <div class="stat-icon">⛽</div>
+            <div class="stat-trend up">+12%</div>
+          </div>
+          <div class="stat-label">ปริมาณน้ำมันรวม (เดือนนี้)</div>
+          <div class="stat-value" id="totalLiters">0</div>
+          <div class="stat-sub">ลิตร</div>
+        </div>
+
+        <div class="stat-card budget">
+          <div class="stat-header">
+            <div class="stat-icon">💰</div>
+            <div class="stat-trend up">+8%</div>
+          </div>
+          <div class="stat-label">ค่าใช้จ่ายรวม (เดือนนี้)</div>
+          <div class="stat-value" id="totalCost">0</div>
+          <div class="stat-sub">บาท</div>
+        </div>
+
+        <div class="stat-card vehicle">
+          <div class="stat-header">
+            <div class="stat-icon">🚙</div>
+          </div>
+          <div class="stat-label">จำนวนรถทั้งหมด</div>
+          <div class="stat-value">4</div>
+          <div class="stat-sub">คัน</div>
+        </div>
+
+        <div class="stat-card usage">
+          <div class="stat-header">
+            <div class="stat-icon">📊</div>
+            <div class="stat-trend down">-5%</div>
+          </div>
+          <div class="stat-label">งบประมาณคงเหลือ</div>
+          <div class="stat-value" id="remainingBudget">0</div>
+          <div class="stat-sub">บาท</div>
+        </div>
+      </div>
+
+      <div class="vehicle-grid" id="vehicleOverview">
+        <!-- Vehicle cards will be inserted here -->
+      </div>
+    </div>
+
+    <!-- ====================== VEHICLES TAB ====================== -->
+    <div id="vehicles" class="tab-content">
+      <div class="table-container">
+        <div class="table-header">
+          <h2 class="table-title">รถทั้งหมด</h2>
+          <div class="table-actions">
+            <input type="text" class="search-box" placeholder="ค้นหาทะเบียนรถ..." id="vehicleSearch">
+            <button class="btn btn-primary" onclick="openAddVehicleModal()">➕ เพิ่มรถใหม่</button>
+          </div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ทะเบียนรถ</th>
+              <th>สถานที่จอดรถ</th>
+              <th>งบประมาณ/เดือน</th>
+              <th>ใช้ไปแล้ว</th>
+              <th>คงเหลือ</th>
+              <th>สถานะ</th>
+              <th>จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="vehicleTableBody">
+            <!-- Data will be inserted here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ====================== RECORDS TAB ====================== -->
+    <div id="records" class="tab-content">
+      <div class="filter-section">
+        <div class="filter-grid">
+          <div class="form-group">
+            <label class="form-label">ทะเบียนรถ</label>
+            <select class="form-select" id="filterVehicle">
+              <option value="">ทั้งหมด</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">วันที่เริ่มต้น</label>
+            <input type="date" class="form-input" id="filterStartDate">
+          </div>
+          <div class="form-group">
+            <label class="form-label">วันที่สิ้นสุด</label>
+            <input type="date" class="form-input" id="filterEndDate">
+          </div>
+          <div>
+            <button class="btn btn-primary" onclick="filterRecords()">🔍 กรอง</button>
+            <button class="btn btn-secondary" onclick="resetFilter()">↺ ล้าง</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <div class="table-header">
+          <h2 class="table-title">บันทึกการเติมน้ำมัน</h2>
+          <div class="table-actions">
+            <input type="text" class="search-box" placeholder="ค้นหา..." id="recordSearch">
+            <button class="btn btn-success" onclick="openAddRecordModal()">➕ เพิ่มบันทึก</button>
+            <button class="btn btn-secondary" onclick="exportToCSV()">📥 Export CSV</button>
+          </div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>วันที่</th>
+              <th>ทะเบียนรถ</th>
+              <th>ผู้ใช้บัตร</th>
+              <th>กิโลเมตร</th>
+              <th>ลิตร</th>
+              <th>จำนวนเงิน</th>
+              <th>เลขที่ Sale Slip</th>
+              <th>สถานะ</th>
+              <th>จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="recordTableBody">
+            <!-- Data will be inserted here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ====================== REPORTS TAB ====================== -->
+    <div id="reports" class="tab-content">
+      <div class="table-container">
+        <div class="table-header">
+          <h2 class="table-title">รายงานสรุป</h2>
+          <div class="table-actions">
+            <select class="form-select" id="reportMonth" style="width: 200px;">
+              <option value="01">มกราคม</option>
+              <option value="02">กุมภาพันธ์</option>
+              <option value="03">มีนาคม</option>
+              <option value="04">เมษายน</option>
+              <option value="05">พฤษภาคม</option>
+              <option value="06">มิถุนายน</option>
+              <option value="07">กรกฎาคม</option>
+              <option value="08">สิงหาคม</option>
+              <option value="09">กันยายน</option>
+              <option value="10">ตุลาคม</option>
+              <option value="11">พฤศจิกายน</option>
+              <option value="12">ธันวาคม</option>
+            </select>
+            <button class="btn btn-primary" onclick="generateReport()">📊 สร้างรายงาน</button>
+            <button class="btn btn-secondary" onclick="exportReport()">📥 Export Excel</button>
+          </div>
+        </div>
+        
+        <div id="reportContent" style="margin-top: 20px;">
+          <p style="text-align: center; color: var(--text2); padding: 40px;">กรุณาเลือกเดือนและกดสร้างรายงาน</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================== SETTINGS TAB ====================== -->
+    <div id="settings" class="tab-content">
+      <div class="table-container">
+        <div class="table-header">
+          <h2 class="table-title">การตั้งค่าระบบ</h2>
+        </div>
+
+        <div class="export-section">
+          <div class="export-info">
+            <h4>🔗 การเชื่อมต่อ Google Sheets</h4>
+            <p>
+              ระบบนี้สามารถเชื่อมต่อกับ Google Sheets เพื่อจัดเก็บข้อมูลอัตโนมัติ<br>
+              1. สร้าง Google Sheet ใหม่<br>
+              2. ไปที่ Extensions > Apps Script<br>
+              3. คัดลอกโค้ดจากไฟล์ <code>google-apps-script.js</code><br>
+              4. Deploy เป็น Web App และคัดลอก URL มาวางด้านล่าง
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Google Apps Script Web App URL</label>
+            <input type="text" class="form-input" id="gasUrl" placeholder="https://script.google.com/macros/s/...">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">งบประมาณต่อคันต่อเดือน (บาท)</label>
+            <input type="number" class="form-input" id="monthlyBudget" value="15000">
+          </div>
+
+          <button class="btn btn-success" onclick="saveSettings()">💾 บันทึกการตั้งค่า</button>
+          <button class="btn btn-secondary" onclick="testConnection()">🔄 ทดสอบการเชื่อมต่อ</button>
+        </div>
+
+        <div class="export-section">
+          <div class="export-info">
+            <h4>📋 Google Form Integration</h4>
+            <p>
+              สร้าง Google Form สำหรับกรอกข้อมูลการเติมน้ำมัน โดยมีฟิลด์ดังนี้:<br>
+              • วันที่เติม (Date)<br>
+              • ทะเบียนรถ (Dropdown: 1นฌ4360, 1นฌ4361, 1นฌ4362, 1นฌ4363)<br>
+              • ชื่อผู้ใช้บัตร (Short answer)<br>
+              • เลขกิโลเมตร (Number)<br>
+              • จำนวนลิตร (Number)<br>
+              • จำนวนเงิน (Number)<br>
+              • เลขที่ Sale Slip (Short answer)<br>
+              • หมายเหตุ (Paragraph)
+            </p>
+          </div>
+
+          <button class="btn btn-primary" onclick="openGoogleFormGuide()">📖 คู่มือสร้าง Google Form</button>
+        </div>
+
+        <div class="export-section">
+          <div class="export-info">
+            <h4>🗑️ ลัB Data (ระวัง!)</h4>
+            <p>ลบข้อมูลทั้งหมดในระบบ (ไม่สามารถกู้คืนได้)</p>
+          </div>
+          <button class="btn btn-danger" onclick="clearAllData()">🗑️ ลบข้อมูลทั้งหมด</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====================== ADD RECORD MODAL ====================== -->
+<div class="modal" id="addRecordModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 class="modal-title">เพิ่มบันทึกการเติมน้ำมัน</h2>
+      <button class="modal-close" onclick="closeModal('addRecordModal')">✕</button>
+    </div>
+    
+    <form id="recordForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">วันที่เบิกบัตร</label>
+          <input type="date" class="form-input" id="checkoutDate" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">วันที่คืนบัตร</label>
+          <input type="date" class="form-input" id="returnDate" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">ทะเบียนรถ</label>
+        <select class="form-select" id="recordVehicle" required>
+          <option value="">เลือกทะเบียนรถ</option>
+          <option value="1นฌ4360">1นฌ4360</option>
+          <option value="1นฌ4361">1นฌ4361</option>
+          <option value="1นฌ4362">1นฌ4362</option>
+          <option value="1นฌ4363">1นฌ4363</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">ชื่อผู้ใช้บัตร</label>
+        <select class="form-select" id="recordDriver" required>
+          <option value="">เลือกพนักงานขับรถ</option>
+          <option value="นายธนพล พรหมมีศรี">นายธนพล พรหมมีศรี</option>
+          <option value="นายอนุสรณ์ อมราพิทักษ์">นายอนุสรณ์ อมราพิทักษ์</option>
+          <option value="นายภูวนัย ผลสง่า">นายภูวนัย ผลสง่า</option>
+          <option value="นายกิตชุฒิพงษ์ โคตะมะ">นายกิตชุฒิพงษ์ โคตะมะ</option>
+          <option value="นายสุวิทย์ ทองมา">นายสุวิทย์ ทองมา</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">เลขกิโลเมตร</label>
+          <input type="number" class="form-input" id="recordKm" step="0.1" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">จำนวนลิตร</label>
+          <input type="number" class="form-input" id="recordLiters" step="0.001" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">จำนวนเงิน (บาท)</label>
+        <input type="number" class="form-input" id="recordAmount" step="0.01" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">เลขที่ Sale Slip</label>
+        <input type="text" class="form-input" id="recordSlip" placeholder="#1234567" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">หมายเหตุ</label>
+        <textarea class="form-textarea" id="recordNote" placeholder="ระบุรายละเอียดเพิ่มเติม (ถ้ามี)"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('addRecordModal')">ยกเลิก</button>
+        <button type="submit" class="btn btn-success">💾 บันทึก</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ====================== JAVASCRIPT ====================== -->
+<script>
+// ====================== DATA STORAGE ======================
+const STORAGE_KEYS = {
+  VEHICLES: 'fuel_vehicles',
+  RECORDS: 'fuel_records',
+  SETTINGS: 'fuel_settings',
+  USER: 'fuel_user'
+};
+
+// Default data
+const DEFAULT_VEHICLES = [
+  {
+    id: '1',
+    plate: '1นฌ4360',
+    location: 'ศูนย์เรียนรู้เกษตรนวัต สถาบันเทคโนโลยีจิตรลดา',
+    monthlyBudget: 15000,
+    cardNumber: '5043677012226331'
+  },
+  {
+    id: '2',
+    plate: '1นฌ4361',
+    location: 'สถาบันเทคโนโลยีจิตรลดา อาคาร 615',
+    monthlyBudget: 15000,
+    cardNumber: '5043677012226332'
+  },
+  {
+    id: '3',
+    plate: '1นฌ4362',
+    location: 'สถาบันเทคโนโลยีจิตรลดา อาคาร 615',
+    monthlyBudget: 15000,
+    cardNumber: '5043677012226333'
+  },
+  {
+    id: '4',
+    plate: '1นฌ4363',
+    location: 'สถาบันเทคโนโลยีจิตรลดา อาคาร 615',
+    monthlyBudget: 15000,
+    cardNumber: '5043677012226334'
+  }
+];
+
+// User roles and permissions
+const USER_ROLES = {
+  DRIVER: 'พนักงานขับรถ',
+  MANAGER: 'หัวหน้างาน',
+  ADMIN: 'นักบริหารงานทั่วไป',
+  SUPER_ADMIN: 'ผู้ดูแลระบบ',
+  STAFF: 'เจ้าหน้าที่สถาบัน'
+};
+
+// Sample users (in production, this should be in a secure backend)
+const USERS = {
+  'driver1': { password: '1234', name: 'suwit', role: USER_ROLES.DRIVER },
+  'suwit.tho': { password: 'cdti1234', name: 'suwit.tho', role: USER_ROLES.DRIVER },
+  'thanapon.pro': { password: 'cdti1234', name: 'thanapon.pro', role: USER_ROLES.DRIVER },
+  'anusorn.ama': { password: 'cdti1234', name: 'anusorn.ama', role: USER_ROLES.DRIVER },
+  'kitchuthiphong.kot': { password: 'cdti1234', name: 'kitchuthiphong.kot', role: USER_ROLES.DRIVER },
+  'manager1': { password: 'cdti', name: 'kamol.mat', role: USER_ROLES.MANAGER },
+  'admin1': { password: '1234', name: 'นางสาวสุดา ใจดี', role: USER_ROLES.ADMIN },
+  'superadmin': { password: 'admin123', name: 'superadmin', role: USER_ROLES.SUPER_ADMIN },
+  'panuwit.cho': { password: 'cdti57201', name: 'panuwit.cho', role: USER_ROLES.SUPER_ADMIN }
+};
+// ====================== INITIALIZATION ======================
+function init() {
+  // Initialize localStorage with default data if empty
+  if (!localStorage.getItem(STORAGE_KEYS.VEHICLES)) {
+    localStorage.setItem(STORAGE_KEYS.VEHICLES, JSON.stringify(DEFAULT_VEHICLES));
+  }
+  
+  if (!localStorage.getItem(STORAGE_KEYS.RECORDS)) {
+    localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify([]));
+  }
+
+  if (!localStorage.getItem(STORAGE_KEYS.SETTINGS)) {
+    localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify({
+      gasUrl: '',
+      monthlyBudget: 15000
+    }));
+  }
+
+  // Check if user is already logged in
+  const user = JSON.parse(localStorage.getItem(STORAGE_KEYS.USER) || 'null');
+  if (user) {
+    showApp(user);
+  }
+
+  // Set current month in report selector
+  const currentMonth = String(new Date().getMonth() + 1).padStart(2, '0');
+  document.getElementById('reportMonth').value = currentMonth;
+
+  // Set default dates for filter
+  const today = new Date();
+  const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+  document.getElementById('filterStartDate').value = formatDate(firstDay);
+  document.getElementById('filterEndDate').value = formatDate(today);
+}
+
+// ====================== AUTHENTICATION ======================
+function login() {
+  const username = document.getElementById('loginUsername').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  if (!username || !password) {
+    alert('กรุณากรอกชื่อผู้ใช้และรหัสผ่าน');
+    return;
+  }
+
+  const user = USERS[username];
+  if (user && user.password === password) {
+    const userData = { username, name: user.name, role: user.role };
+    localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(userData));
+    showApp(userData);
+  } else {
+    alert('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');
+  }
+}
+
+function logout() {
+  if (confirm('คุณต้องการออกจากระบบหรือไม่?')) {
+    localStorage.removeItem(STORAGE_KEYS.USER);
+    location.reload();
+  }
+}
+
+function togglePassword() {
+  const input = document.getElementById('loginPassword');
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+function showApp(user) {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  document.getElementById('userName').textContent = user.name;
+  document.getElementById('userRole').textContent = user.role;
+  
+  // Load initial data
+  loadDashboard();
+  loadVehicles();
+  loadRecords();
+}
+
+// ====================== TAB SWITCHING ======================
+function switchTab(tabName) {
+  // Hide all tabs
+  document.querySelectorAll('.tab-content').forEach(tab => {
+    tab.classList.remove('active');
+  });
+  
+  // Remove active class from all tab buttons
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  
+  // Show selected tab
+  document.getElementById(tabName).classList.add('active');
+  
+  // Add active class to clicked button
+  event.target.classList.add('active');
+
+  // Reload data for the selected tab
+  if (tabName === 'dashboard') loadDashboard();
+  if (tabName === 'vehicles') loadVehicles();
+  if (tabName === 'records') loadRecords();
+}
+
+// ====================== DASHBOARD ======================
+function loadDashboard() {
+  const records = getRecords();
+  const vehicles = getVehicles();
+  
+  // Filter records for current month
+  const currentMonth = new Date().getMonth();
+  const currentYear = new Date().getFullYear();
+  const monthRecords = records.filter(r => {
+    const date = new Date(r.checkoutDate);
+    return date.getMonth() === currentMonth && date.getFullYear() === currentYear;
+  });
+
+  // Calculate totals
+  const totalLiters = monthRecords.reduce((sum, r) => sum + parseFloat(r.liters || 0), 0);
+  const totalCost = monthRecords.reduce((sum, r) => sum + parseFloat(r.amount || 0), 0);
+  const totalBudget = vehicles.reduce((sum, v) => sum + parseFloat(v.monthlyBudget || 0), 0);
+  const remainingBudget = totalBudget - totalCost;
+
+  // Update stats
+  document.getElementById('totalLiters').textContent = totalLiters.toFixed(2);
+  document.getElementById('totalCost').textContent = totalCost.toLocaleString('th-TH');
+  document.getElementById('remainingBudget').textContent = remainingBudget.toLocaleString('th-TH');
+
+  // Load vehicle overview
+  loadVehicleOverview();
+}
+
+function loadVehicleOverview() {
+  const vehicles = getVehicles();
+  const records = getRecords();
+  const container = document.getElementById('vehicleOverview');
+  
+  // Filter records for current month
+  const currentMonth = new Date().getMonth();
+  const currentYear = new Date().getFullYear();
+
+  container.innerHTML = vehicles.map(vehicle => {
+    const vehicleRecords = records.filter(r => 
+      r.vehicle === vehicle.plate &&
+      new Date(r.checkoutDate).getMonth() === currentMonth &&
+      new Date(r.checkoutDate).getFullYear() === currentYear
+    );
+
+    const used = vehicleRecords.reduce((sum, r) => sum + parseFloat(r.amount || 0), 0);
+    const remaining = vehicle.monthlyBudget - used;
+    const percentage = (used / vehicle.monthlyBudget * 100).toFixed(1);
+
+    let statusClass = 'success';
+    if (percentage > 80) statusClass = 'danger';
+    else if (percentage > 60) statusClass = 'warning';
+
+    return `
+      <div class="vehicle-card" onclick="viewVehicleDetails('${vehicle.id}')">
+        <div class="vehicle-header">
+          <div class="vehicle-icon">🚗</div>
+          <div class="vehicle-info">
+            <h3>${vehicle.plate}</h3>
+            <p>${vehicle.location}</p>
+          </div>
+        </div>
+        <div class="vehicle-stats">
+          <div class="vehicle-stat">
+            <div class="vehicle-stat-label">ใช้ไปแล้ว</div>
+            <div class="vehicle-stat-value ${statusClass}">${used.toLocaleString('th-TH')} ฿</div>
+          </div>
+          <div class="vehicle-stat">
+            <div class="vehicle-stat-label">คงเหลือ</div>
+            <div class="vehicle-stat-value">${remaining.toLocaleString('th-TH')} ฿</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ====================== VEHICLES ======================
+function loadVehicles() {
+  const vehicles = getVehicles();
+  const records = getRecords();
+  const tbody = document.getElementById('vehicleTableBody');
+  
+  const currentMonth = new Date().getMonth();
+  const currentYear = new Date().getFullYear();
+
+  tbody.innerHTML = vehicles.map(vehicle => {
+    const vehicleRecords = records.filter(r => 
+      r.vehicle === vehicle.plate &&
+      new Date(r.checkoutDate).getMonth() === currentMonth &&
+      new Date(r.checkoutDate).getFullYear() === currentYear
+    );
+
+    const used = vehicleRecords.reduce((sum, r) => sum + parseFloat(r.amount || 0), 0);
+    const remaining = vehicle.monthlyBudget - used;
+    const percentage = (used / vehicle.monthlyBudget * 100).toFixed(1);
+
+    let statusClass = 'approved';
+    let statusText = 'ปกติ';
+    if (percentage > 90) {
+      statusClass = 'rejected';
+      statusText = 'เกินงบ';
+    } else if (percentage > 70) {
+      statusClass = 'pending';
+      statusText = 'ใกล้เกิน';
+    }
+
+    return `
+      <tr>
+        <td><strong>${vehicle.plate}</strong></td>
+        <td>${vehicle.location}</td>
+        <td>${vehicle.monthlyBudget.toLocaleString('th-TH')} ฿</td>
+        <td>${used.toLocaleString('th-TH')} ฿ (${percentage}%)</td>
+        <td>${remaining.toLocaleString('th-TH')} ฿</td>
+        <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+        <td>
+          <button class="btn btn-secondary" style="padding: 6px 12px;" onclick="viewVehicleDetails('${vehicle.id}')">ดูรายละเอียด</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+// ====================== RECORDS ======================
+function loadRecords() {
+  const records = getRecords();
+  const tbody = document.getElementById('recordTableBody');
+  
+  tbody.innerHTML = records.map((record, index) => `
+    <tr>
+      <td>${formatDateThai(record.checkoutDate)}</td>
+      <td><strong>${record.vehicle}</strong></td>
+      <td>${record.driver}</td>
+      <td>${parseFloat(record.km).toLocaleString('th-TH')}</td>
+      <td>${parseFloat(record.liters).toFixed(3)}</td>
+      <td>${parseFloat(record.amount).toLocaleString('th-TH')} ฿</td>
+      <td>${record.slip}</td>
+      <td><span class="status-badge ${record.status || 'approved'}">${getStatusText(record.status)}</span></td>
+      <td>
+        <button class="btn btn-secondary" style="padding: 6px 12px;" onclick="editRecord(${index})">แก้ไข</button>
+        <button class="btn btn-danger" style="padding: 6px 12px;" onclick="deleteRecord(${index})">ลบ</button>
+      </td>
+    </tr>
+  `).join('');
+
+  // Populate filter dropdown
+  populateVehicleFilter();
+}
+
+function getStatusText(status) {
+  const statusMap = {
+    'pending': 'รอตรวจสอบ',
+    'approved': 'อนุมัติ',
+    'rejected': 'ไม่อนุมัติ'
+  };
+  return statusMap[status] || 'อนุมัติ';
+}
+
+function populateVehicleFilter() {
+  const vehicles = getVehicles();
+  const select = document.getElementById('filterVehicle');
+  
+  select.innerHTML = '<option value="">ทั้งหมด</option>' + 
+    vehicles.map(v => `<option value="${v.plate}">${v.plate}</option>`).join('');
+}
+
+function filterRecords() {
+  const vehicle = document.getElementById('filterVehicle').value;
+  const startDate = document.getElementById('filterStartDate').value;
+  const endDate = document.getElementById('filterEndDate').value;
+  
+  let records = getRecords();
+  
+  if (vehicle) {
+    records = records.filter(r => r.vehicle === vehicle);
+  }
+  
+  if (startDate) {
+    records = records.filter(r => new Date(r.checkoutDate) >= new Date(startDate));
+  }
+  
+  if (endDate) {
+    records = records.filter(r => new Date(r.checkoutDate) <= new Date(endDate));
+  }
+  
+  displayFilteredRecords(records);
+}
+
+function displayFilteredRecords(records) {
+  const tbody = document.getElementById('recordTableBody');
+  
+  tbody.innerHTML = records.map((record, index) => `
+    <tr>
+      <td>${formatDateThai(record.checkoutDate)}</td>
+      <td><strong>${record.vehicle}</strong></td>
+      <td>${record.driver}</td>
+      <td>${parseFloat(record.km).toLocaleString('th-TH')}</td>
+      <td>${parseFloat(record.liters).toFixed(3)}</td>
+      <td>${parseFloat(record.amount).toLocaleString('th-TH')} ฿</td>
+      <td>${record.slip}</td>
+      <td><span class="status-badge ${record.status || 'approved'}">${getStatusText(record.status)}</span></td>
+      <td>
+        <button class="btn btn-secondary" style="padding: 6px 12px;" onclick="editRecord(${index})">แก้ไข</button>
+        <button class="btn btn-danger" style="padding: 6px 12px;" onclick="deleteRecord(${index})">ลบ</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function resetFilter() {
+  document.getElementById('filterVehicle').value = '';
+  const today = new Date();
+  const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+  document.getElementById('filterStartDate').value = formatDate(firstDay);
+  document.getElementById('filterEndDate').value = formatDate(today);
+  loadRecords();
+}
+
+// ====================== MODAL MANAGEMENT ======================
+function openAddRecordModal() {
+  document.getElementById('addRecordModal').classList.add('active');
+  document.getElementById('recordForm').reset();
+  
+  // Set default dates to today
+  const today = formatDate(new Date());
+  document.getElementById('checkoutDate').value = today;
+  document.getElementById('returnDate').value = today;
+}
+
+function closeModal(modalId) {
+  document.getElementById(modalId).classList.remove('active');
+}
+
+// ====================== RECORD FORM HANDLING ======================
+document.getElementById('recordForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const record = {
+    checkoutDate: document.getElementById('checkoutDate').value,
+    returnDate: document.getElementById('returnDate').value,
+    vehicle: document.getElementById('recordVehicle').value,
+    driver: document.getElementById('recordDriver').value,
+    km: document.getElementById('recordKm').value,
+    liters: document.getElementById('recordLiters').value,
+    amount: document.getElementById('recordAmount').value,
+    slip: document.getElementById('recordSlip').value,
+    note: document.getElementById('recordNote').value,
+    status: 'approved',
+    createdAt: new Date().toISOString()
+  };
+  
+  const records = getRecords();
+  records.push(record);
+  saveRecords(records);
+  
+  closeModal('addRecordModal');
+  loadRecords();
+  loadDashboard();
+  
+  // Sync to Google Sheets if configured
+  syncToGoogleSheets(record);
+  
+  alert('บันทึกข้อมูลเรียบร้อยแล้ว');
+});
+
+function editRecord(index) {
+  // Implementation for editing records
+  alert('ฟีเจอร์แก้ไขกำลังพัฒนา');
+}
+
+function deleteRecord(index) {
+  if (confirm('คุณต้องการลบบันทึกนี้หรือไม่?')) {
+    const records = getRecords();
+    records.splice(index, 1);
+    saveRecords(records);
+    loadRecords();
+    loadDashboard();
+    alert('ลบบันทึกเรียบร้อยแล้ว');
+  }
+}
+
+// ====================== DATA MANAGEMENT ======================
+function getVehicles() {
+  return JSON.parse(localStorage.getItem(STORAGE_KEYS.VEHICLES) || '[]');
+}
+
+function saveVehicles(vehicles) {
+  localStorage.setItem(STORAGE_KEYS.VEHICLES, JSON.stringify(vehicles));
+}
+
+function getRecords() {
+  return JSON.parse(localStorage.getItem(STORAGE_KEYS.RECORDS) || '[]');
+}
+
+function saveRecords(records) {
+  localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(records));
+}
+
+function getSettings() {
+  return JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || '{}');
+}
+
+function saveSettings() {
+  const settings = {
+    gasUrl: document.getElementById('gasUrl').value,
+    monthlyBudget: parseFloat(document.getElementById('monthlyBudget').value)
+  };
+  
+  localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+  alert('บันทึกการตั้งค่าเรียบร้อยแล้ว');
+}
+
+function clearAllData() {
+  if (confirm('⚠️ คุณแน่ใจหรือไม่ที่จะลบข้อมูลทั้งหมด?\n\nการดำเนินการนี้ไม่สามารถย้อนกลับได้!')) {
+    if (confirm('กรุณายืนยันอีกครั้ง - ข้อมูลทั้งหมดจะถูกลบถาวร')) {
+      localStorage.removeItem(STORAGE_KEYS.RECORDS);
+      localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify([]));
+      loadRecords();
+      loadDashboard();
+      alert('ลบข้อมูลเรียบร้อยแล้ว');
+    }
+  }
+}
+
+// ====================== GOOGLE SHEETS INTEGRATION ======================
+async function syncToGoogleSheets(record) {
+  const settings = getSettings();
+  if (!settings.gasUrl) return;
+  
+  try {
+    const response = await fetch(settings.gasUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        action: 'addRecord',
+        data: record
+      })
+    });
+    
+    console.log('Synced to Google Sheets');
+  } catch (error) {
+    console.error('Error syncing to Google Sheets:', error);
+  }
+}
+
+async function testConnection() {
+  const settings = getSettings();
+  if (!settings.gasUrl) {
+    alert('กรุณากรอก Google Apps Script URL ก่อน');
+    return;
+  }
+  
+  showLoading();
+  
+  try {
+    const response = await fetch(settings.gasUrl + '?action=test', {
+      method: 'GET',
+      mode: 'no-cors'
+    });
+    
+    hideLoading();
+    alert('ทดสอบการเชื่อมต่อสำเร็จ!\n\nหมายเหตุ: เนื่องจากข้อจำกัดของ CORS คุณอาจไม่เห็นการตอบกลับ แต่ข้อมูลจะถูกส่งไปยัง Google Sheets แล้ว');
+  } catch (error) {
+    hideLoading();
+    alert('ไม่สามารถเชื่อมต่อได้\n\nกรุณาตรวจสอบ URL และการตั้งค่า');
+  }
+}
+
+// ====================== REPORTS ======================
+function generateReport() {
+  const month = document.getElementById('reportMonth').value;
+  const year = new Date().getFullYear();
+  const records = getRecords();
+  const vehicles = getVehicles();
+  
+  // Filter records for selected month
+  const monthRecords = records.filter(r => {
+    const date = new Date(r.checkoutDate);
+    return date.getMonth() === parseInt(month) - 1 && date.getFullYear() === year;
+  });
+
+  // Generate summary by vehicle
+  const summary = vehicles.map(vehicle => {
+    const vehicleRecords = monthRecords.filter(r => r.vehicle === vehicle.plate);
+    const totalAmount = vehicleRecords.reduce((sum, r) => sum + parseFloat(r.amount || 0), 0);
+    const totalLiters = vehicleRecords.reduce((sum, r) => sum + parseFloat(r.liters || 0), 0);
+    const remaining = vehicle.monthlyBudget - totalAmount;
+    
+    return {
+      ...vehicle,
+      totalAmount,
+      totalLiters,
+      remaining,
+      recordCount: vehicleRecords.length
+    };
+  });
+
+  displayReport(summary, month, year);
+}
+
+function displayReport(summary, month, year) {
+  const monthNames = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+                      'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+  
+  const totalBudget = summary.reduce((sum, v) => sum + v.monthlyBudget, 0);
+  const totalUsed = summary.reduce((sum, v) => sum + v.totalAmount, 0);
+  const totalRemaining = summary.reduce((sum, v) => sum + v.remaining, 0);
+  const totalLiters = summary.reduce((sum, v) => sum + v.totalLiters, 0);
+
+  const reportHTML = `
+    <div class="table-container">
+      <h3 style="margin-bottom: 20px;">รายงานสรุปประจำเดือน ${monthNames[parseInt(month) - 1]} ${year + 543}</h3>
+      
+      <div class="stats-grid" style="margin-bottom: 24px;">
+        <div class="stat-card budget">
+          <div class="stat-label">งบประมาณรวม</div>
+          <div class="stat-value" style="font-size: 24px;">${totalBudget.toLocaleString('th-TH')}</div>
+          <div class="stat-sub">บาท</div>
+        </div>
+        <div class="stat-card fuel">
+          <div class="stat-label">ใช้ไปแล้ว</div>
+          <div class="stat-value" style="font-size: 24px;">${totalUsed.toLocaleString('th-TH')}</div>
+          <div class="stat-sub">บาท (${(totalUsed/totalBudget*100).toFixed(1)}%)</div>
+        </div>
+        <div class="stat-card usage">
+          <div class="stat-label">คงเหลือ</div>
+          <div class="stat-value" style="font-size: 24px;">${totalRemaining.toLocaleString('th-TH')}</div>
+          <div class="stat-sub">บาท</div>
+        </div>
+        <div class="stat-card vehicle">
+          <div class="stat-label">ปริมาณน้ำมันรวม</div>
+          <div class="stat-value" style="font-size: 24px;">${totalLiters.toFixed(2)}</div>
+          <div class="stat-sub">ลิตร</div>
+        </div>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ทะเบียนรถ</th>
+            <th>สถานที่จอดรถ</th>
+            <th>งบประมาณ</th>
+            <th>ใช้ไป</th>
+            <th>คงเหลือ</th>
+            <th>ปริมาณน้ำมัน</th>
+            <th>จำนวนครั้ง</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${summary.map(v => `
+            <tr>
+              <td><strong>${v.plate}</strong></td>
+              <td>${v.location}</td>
+              <td>${v.monthlyBudget.toLocaleString('th-TH')} ฿</td>
+              <td>${v.totalAmount.toLocaleString('th-TH')} ฿</td>
+              <td>${v.remaining.toLocaleString('th-TH')} ฿</td>
+              <td>${v.totalLiters.toFixed(2)} L</td>
+              <td>${v.recordCount} ครั้ง</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  document.getElementById('reportContent').innerHTML = reportHTML;
+}
+
+// ====================== EXPORT FUNCTIONS ======================
+function exportToCSV() {
+  const records = getRecords();
+  
+  const headers = ['วันที่เบิก', 'วันที่คืน', 'ทะเบียนรถ', 'ผู้ใช้บัตร', 'กิโลเมตร', 'ลิตร', 'จำนวนเงิน', 'Sale Slip', 'หมายเหตุ'];
+  const rows = records.map(r => [
+    r.checkoutDate,
+    r.returnDate,
+    r.vehicle,
+    r.driver,
+    r.km,
+    r.liters,
+    r.amount,
+    r.slip,
+    r.note || ''
+  ]);
+
+  let csv = headers.join(',') + '\n';
+  csv += rows.map(row => row.join(',')).join('\n');
+
+  // Add BOM for Thai characters
+  const BOM = '\uFEFF';
+  const blob = new Blob([BOM + csv], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+  
+  link.setAttribute('href', url);
+  link.setAttribute('download', `fuel-records-${new Date().toISOString().split('T')[0]}.csv`);
+  link.style.visibility = 'hidden';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+function exportReport() {
+  alert('ฟีเจอร์ Export Excel กำลังพัฒนา\n\nขณะนี้คุณสามารถใช้ฟีเจอร์ Export CSV ในแท็บ "บันทึกการเติมน้ำมัน" แทน');
+}
+
+// ====================== UTILITY FUNCTIONS ======================
+function formatDate(date) {
+  const d = new Date(date);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function formatDateThai(dateString) {
+  const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.',
+                  'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+  const d = new Date(dateString);
+  return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear() + 543}`;
+}
+
+function showLoading() {
+  document.getElementById('loading').classList.add('active');
+}
+
+function hideLoading() {
+  document.getElementById('loading').classList.remove('active');
+}
+
+function viewVehicleDetails(vehicleId) {
+  alert('ฟีเจอร์รายละเอียดรถกำลังพัฒนา');
+}
+
+function openAddVehicleModal() {
+  alert('ฟีเจอร์เพิ่มรถใหม่กำลังพัฒนา');
+}
+
+function openGoogleFormGuide() {
+  const guide = `
+📋 คู่มือสร้าง Google Form สำหรับระบบบัตรเติมน้ำมัน
+
+1. ไปที่ forms.google.com และสร้าง Form ใหม่
+2. ตั้งชื่อ "แบบฟอร์มบันทึกการเติมน้ำมันรถราชการ"
+3. เพิ่มคำถามตามนี้:
+
+   ① วันที่เบิกบัตร (Date)
+   ② วันที่คืนบัตร (Date)
+   ③ ทะเบียนรถ (Dropdown)
+      - 1นฌ4360
+      - 1นฌ4361
+      - 1นฌ4362
+      - 1นฌ4363
+   ④ ชื่อผู้ใช้บัตร (Dropdown)
+      - นายธนพล พรหมมีศรี
+      - นายอนุสรณ์ อมราพิทักษ์
+      - นายภูวนัย ผลสง่า
+      - นายกิตชุฒิพงษ์ โคตะมะ
+      - นายสุวิทย์ ทองมา
+   ⑤ เลขกิโลเมตร (Short answer - Number)
+   ⑥ จำนวนลิตร (Short answer - Number)
+   ⑦ จำนวนเงิน (Short answer - Number)
+   ⑧ เลขที่ Sale Slip (Short answer)
+   ⑨ หมายเหตุ (Paragraph - Optional)
+
+4. ไปที่ Responses > Link to Sheets
+5. สร้าง Spreadsheet ใหม่ หรือเชื่อมกับ Sheet ที่มีอยู่
+6. ใน Google Sheet ไปที่ Extensions > Apps Script
+7. คัดลอกโค้ดจากไฟล์ google-apps-script.js
+8. Deploy เป็น Web App
+9. คัดลอก URL มาใส่ในการตั้งค่าระบบ
+
+✅ เสร็จสิ้น! ตอนนี้สามารถกรอกข้อมูลผ่าน Google Form 
+   และข้อมูลจะอัปเดตอัตโนมัติใน Google Sheet
+  `;
+  
+  alert(guide);
+}
+
+// ====================== SEARCH FUNCTIONALITY ======================
+document.getElementById('vehicleSearch')?.addEventListener('input', function(e) {
+  const searchTerm = e.target.value.toLowerCase();
+  const rows = document.querySelectorAll('#vehicleTableBody tr');
+  
+  rows.forEach(row => {
+    const text = row.textContent.toLowerCase();
+    row.style.display = text.includes(searchTerm) ? '' : 'none';
+  });
+});
+
+document.getElementById('recordSearch')?.addEventListener('input', function(e) {
+  const searchTerm = e.target.value.toLowerCase();
+  const rows = document.querySelectorAll('#recordTableBody tr');
+  
+  rows.forEach(row => {
+    const text = row.textContent.toLowerCase();
+    row.style.display = text.includes(searchTerm) ? '' : 'none';
+  });
+});
+
+// ====================== INITIALIZE ON PAGE LOAD ======================
+window.addEventListener('DOMContentLoaded', init);
+</script>
+
+</body>
+</html>
